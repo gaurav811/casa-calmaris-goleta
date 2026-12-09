@@ -7,7 +7,6 @@ window.SITE_CONFIG = {
   slug: "casa-calmaris-goleta",
   subtitle: "Upgraded 1,700 sq ft Single-Level Coastal Home in Goleta, California",
   canonicalUrl: "https://gaurav811.github.io/casa-calmaris-goleta/",
-  registrationId: "2023-0442",
   directSavingsBadge: "Save ~12% Direct — No Platform Fees",
 
   host: {
@@ -179,7 +178,7 @@ window.SITE_CONFIG = {
       title: "Stays & Access Notes",
       items: [
         "Long-term stays (28+ nights) welcome",
-        "Legal Goleta STR Permit #2023-0442",
+        "Legal Goleta short-term vacation rental",
         "Small pets considered on request (deposit & pet bed required)",
         "Garage / washer-dryer available on 4+ night stays (ask for shorter stays)"
       ]
@@ -274,7 +273,7 @@ window.SITE_CONFIG = {
       detail: "Quick drive to Goleta Beach Park & Hendry's Beach, easy US-101 access, and 10–15 minutes to downtown Santa Barbara."
     },
     {
-      title: "Legal Goleta STR #2023-0442",
+      title: "Legal Goleta Vacation Rental",
       detail: "Unlike the City of Santa Barbara (where short-term rentals are restricted), Goleta legally permits registered vacation homes. Exact address is shared upon booking confirmation."
     }
   ]
