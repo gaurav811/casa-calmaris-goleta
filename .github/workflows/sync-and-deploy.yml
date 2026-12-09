@@ -1,0 +1,100 @@
+name: Sync Availability & Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync iCal availability
+        env:
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          VRBO_ICAL_URL: ${{ secrets.VRBO_ICAL_URL }}
+          EXTRA_ICAL_URLS: ${{ secrets.EXTRA_ICAL_URLS }}
+        run: |
+          cp data/availability.json /tmp/prev_availability.json
+          python3 scripts/sync_ical.py
+
+      - name: Commit updated availability when changed or heartbeat due
+        run: |
+          SHOULD_COMMIT=$(python3 - <<'PY'
+          import json, subprocess, time
+          from pathlib import Path
+
+          prev = json.loads(Path("/tmp/prev_availability.json").read_text(encoding="utf-8"))
+          curr = json.loads(Path("data/availability.json").read_text(encoding="utf-8"))
+
+          keys = ("bookedNights", "sourcesConfigured", "syncStatus", "syncWarning")
+          changed = any(prev.get(k) != curr.get(k) for k in keys)
+
+          last_ts_out = subprocess.check_output(
+              ["git", "log", "-1", "--format=%ct", "--", "data/availability.json"],
+              text=True,
+          ).strip()
+          age_seconds = (time.time() - int(last_ts_out)) if last_ts_out else 9999999
+          heartbeat_due = age_seconds > 14 * 86400
+
+          print("true" if (changed or heartbeat_due) else "false")
+          PY
+          )
+          echo "SHOULD_COMMIT=$SHOULD_COMMIT"
+          if [ "$SHOULD_COMMIT" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/availability.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: sync availability calendar [skip ci]"
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Stage static site artifacts
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html 404.html styles.css app.js site-config.js robots.txt sitemap.xml _site/
+          cp -r data images _site/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
