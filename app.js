@@ -564,16 +564,12 @@
     const enc = encodeURIComponent;
     const emailBtn = $("btn-email");
     const gmailBtn = $("btn-gmail");
-    const smsBtn = $("btn-sms");
-    const waBtn = $("btn-whatsapp");
     const readyHint = $("action-ready-hint");
-    const allBtns = [emailBtn, gmailBtn, smsBtn, waBtn];
+    const allBtns = [emailBtn, gmailBtn];
 
     if (validation.valid) {
       emailBtn.href = `mailto:${cfg.host.email}?subject=${enc(subject)}&body=${enc(body)}`;
       gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(cfg.host.email)}&su=${enc(subject)}&body=${enc(body)}`;
-      smsBtn.href = `sms:${cfg.host.phoneE164}?&body=${enc(body)}`;
-      waBtn.href = `https://wa.me/${cfg.host.whatsappNumber}?text=${enc(body)}`;
       allBtns.forEach((b) => {
         b.classList.remove("is-disabled");
         b.setAttribute("aria-disabled", "false");

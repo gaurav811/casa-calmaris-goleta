@@ -3,7 +3,7 @@
 Official direct-booking site for **Casa Calmaris Goleta** (Goleta / Santa Barbara, CA · STR Permit `#2023-0442`), featuring:
 - Live availability automatically synced every **30 minutes** from Airbnb & Vrbo iCal feeds via GitHub Actions (with zero reservation PII stored publicly).
 - Interactive 2-month calendar with accurate same-day morning check-out / afternoon check-in turnover handling.
-- Zero-backend booking inquiry builder pre-filling **Email**, **Gmail Web**, **Text / SMS**, **WhatsApp**, and **Copy Text**.
+- Zero-backend booking inquiry builder pre-filling **Email**, **Gmail Web**, and **Copy Text**.
 - Search-engine optimized metadata (`VacationRental` JSON-LD, `sitemap.xml`, `robots.txt`) built around the unique brand phrase **"Casa Calmaris Goleta"**.
 
 Live URL: `https://gaurav811.github.io/casa-calmaris-goleta/`

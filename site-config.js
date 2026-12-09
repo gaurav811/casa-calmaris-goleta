@@ -17,9 +17,6 @@ window.SITE_CONFIG = {
     responseRate: "100% response rate",
     responseTime: "Responds within an hour",
     email: "gs.sbre@gmail.com",
-    phoneDisplay: "(805) 452-8707",
-    phoneE164: "+18054528707",
-    whatsappNumber: "18054528707",
     bio:
       "I am an avid traveler who loves hiking, great food, and nature. I've tried to bring the warmth and thoughtful comforts from my favorite trips — Norway, Bali, and Northern Vietnam — into our Goleta home so families, friends, and professionals can relax comfortably."
   },
